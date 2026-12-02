@@ -184,20 +184,17 @@ export function RefsUpsell() {
 
 /** The offer bar above the header, like refs.video's: Refs Pro's first year at 50% off (REFS50, applied at checkout with
  *  no code) and a live countdown to when the offer ends. Gone once it has ended. */
-const OFFER_ENDS = Date.parse('2026-11-30T18:29:59Z'); // end of 30 Nov in India, as FIRST_YEAR_OFFER_UNTIL on refs.video
+/** Refs' offer, a bar above the header: REFS50, 50% off the first year of Refs Pro yearly (refs.video's own offer). The
+ *  same teal bar as Dolly's and Brandprint's (owner, 2026-12-02); take it out of App.tsx to remove it. */
 export function OfferBar() {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-  const left = OFFER_ENDS - now;
-  if (left <= 0) return null;
-  const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, sec = Math.floor(left / 1e3) % 60;
-  const two = (n: number) => String(n).padStart(2, '0');
-  const clock = <span className="ob-clock" role="timer" aria-label={`${d} days ${h} hours ${m} minutes left`}>{d > 0 && <>{d}<i>d</i> </>}{two(h)}<i>:</i>{two(m)}<i>:</i>{two(sec)}</span>;
   return (
-    <div className="ob">
-      <span className="long"><b>Refs</b>: launch films, broken down for Claude · Pro <b>50% off</b> · ends in {clock} ·</span>
-      <span className="short"><b>Refs</b> Pro <b>50% off</b> · {clock} ·</span>
-      <a href={refsUrl('/pricing') + '#yearly'} onClick={() => ctaClick('header')}>Claim →</a>
+    <div className="rbf">
+      <a href={refsUrl('/pricing').replace('from=subtle', 'from=subtle-refs50')} target="_blank" rel="noopener" onClick={() => ctaClick('header')}>
+        <span className="rbf-tag">Refs Pro</span>
+        <span className="rbf-deal"><b>50%</b> off<span className="rbf-long"> your first year</span></span>
+        <span className="rbf-time">code <b>REFS50</b></span>
+        <span className="rbf-go">Claim now</span>
+      </a>
     </div>
   );
 }
