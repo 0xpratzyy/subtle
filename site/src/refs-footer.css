@@ -58,3 +58,18 @@
 .ob a::after { content: ""; position: absolute; inset: -13px -8px; }
 .ob a:hover { text-decoration-color: var(--ink2); }
 @media (max-width: 560px) { .ob .long { display: none; } .ob .short { display: inline; } }
+
+/* Refs' offer bar above the header (OfferBar: REFS50), the same teal bar as Dolly's and Brandprint's */
+.rbf { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(90deg, rgba(9,38,44,.96), rgba(22,92,103,.9) 50%, rgba(9,38,44,.96)), #0E3A41; box-shadow: inset 0 -1px 0 rgba(134,228,240,.75); }
+.rbf::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(100deg, transparent 38%, rgba(190,244,250,.12) 50%, transparent 62%) 0 0 / 220% 100% no-repeat; animation: rbf-streak 7s linear infinite; }
+@keyframes rbf-streak { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .rbf::before { animation: none; } }
+.rbf a { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 40px; padding: 6px 16px; color: rgba(242,243,244,.86); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.rbf b { color: #F2F3F4; font-weight: 600; }
+.rbf-tag { color: #F2F3F4; font-weight: 600; }
+.rbf-time { font-size: 12.5px; color: rgba(242,243,244,.7); }
+.rbf-go { color: #0C0C0D; background: #F2F3F4; font-weight: 600; padding: 4px 12px; border-radius: 999px; transition: background-color .15s; }
+.rbf a:hover .rbf-go { background: #fff; }
+.rbf a:focus-visible { outline: 2px solid #86E4F0; outline-offset: -3px; }
+@media (max-width: 760px) { .rbf-time, .rbf-long { display: none; } .rbf a { gap: 10px; font-size: 13px; } }
+@media (max-width: 360px) { .rbf-tag { display: none; } }
