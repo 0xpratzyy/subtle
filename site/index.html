@@ -23,7 +23,8 @@
 <link rel="preload" as="image" href="/demo/poster.jpg" />
 </head>
 <body>
-<div id="root"></div>
+<!-- React replaces this when it mounts; crawlers that don't run scripts get the page's heading -->
+<div id="root"><div style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"><h1>Subtitles worth stealing.</h1><p>35 caption styles for Claude Code. Try them live on a video, then copy the prompt. Open source, runs on your Mac.</p></div></div>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
